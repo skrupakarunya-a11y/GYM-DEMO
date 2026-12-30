@@ -291,8 +291,8 @@ export function StatCard({
               </p>
               <p
                 className={cn(
-                  'mt-2 font-bold tracking-tight text-white tabular-nums font-mono text-2xl lg:text-3xl',
-                  compact && 'text-xl sm:text-2xl'
+                  'mt-2 font-bold tracking-tight text-white tabular-nums font-mono text-xl sm:text-2xl lg:text-3xl',
+                  compact && 'text-lg sm:text-xl'
                 )}
               >
                 {value}

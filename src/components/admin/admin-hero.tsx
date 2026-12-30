@@ -116,10 +116,10 @@ export function AdminHero({ adminName }: { adminName: string }) {
         </div>
 
         {/* Bottom 3 Feature Indicators */}
-        <div className="grid grid-cols-3 gap-4 pt-3 border-t border-white/10 max-w-md text-center">
+        <div className="grid grid-cols-3 gap-2 sm:gap-4 pt-3 border-t border-white/10 max-w-md text-center">
           <Link
             href="/admin/members"
-            className="group flex flex-col items-center gap-1.5 text-xs text-zinc-300 hover:text-white transition-colors"
+            className="group flex flex-col items-center gap-1.5 text-[11px] sm:text-xs text-zinc-300 hover:text-white transition-colors"
           >
             <Dumbbell className="h-4 w-4 text-zinc-300 group-hover:text-red-400 transition-colors" />
             <span className="leading-tight font-medium">
@@ -130,7 +130,7 @@ export function AdminHero({ adminName }: { adminName: string }) {
           </Link>
           <Link
             href="/admin/reports"
-            className="group flex flex-col items-center gap-1.5 border-x border-white/10 px-2 text-xs text-zinc-300 hover:text-white transition-colors"
+            className="group flex flex-col items-center gap-1.5 border-x border-white/10 px-1.5 sm:px-2 text-[11px] sm:text-xs text-zinc-300 hover:text-white transition-colors"
           >
             <TrendingUp className="h-4 w-4 text-zinc-300 group-hover:text-red-400 transition-colors" />
             <span className="leading-tight font-medium">
@@ -141,7 +141,7 @@ export function AdminHero({ adminName }: { adminName: string }) {
           </Link>
           <Link
             href="/admin/payments"
-            className="group flex flex-col items-center gap-1.5 text-xs text-zinc-300 hover:text-white transition-colors"
+            className="group flex flex-col items-center gap-1.5 text-[11px] sm:text-xs text-zinc-300 hover:text-white transition-colors"
           >
             <Zap className="h-4 w-4 text-zinc-300 group-hover:text-red-400 transition-colors" />
             <span className="leading-tight font-medium">

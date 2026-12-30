@@ -309,7 +309,7 @@ export function LoginClient({
       </div>
 
       {/* WebGL Edge-Blur Liquid Tunnel Marquee */}
-      <section className="h-[680px] w-full border-t border-white/[0.08]">
+      <section className="h-[460px] sm:h-[560px] lg:h-[680px] w-full border-t border-white/[0.08]">
         <EdgeBlurMarqueeHero
           images={GYM_PARALLAX_ITEMS.map((item) => ({ src: item.thumbnail, alt: item.title }))}
           headline="IRONCORE IN MOTION"
@@ -349,7 +349,7 @@ export function LoginClient({
               <img
                 src="/images/master-coach.jpg"
                 alt="Mohammed Rahemathkhan - Founder & Master Trainer"
-                className="h-80 w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                className="h-64 sm:h-80 w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#08090d] via-transparent to-transparent" />
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
@@ -613,7 +613,7 @@ export function LoginClient({
               <img
                 src="/images/coach-beginning.jpg"
                 alt="It is just a beginning - New Member Motivation"
-                className="h-80 w-full object-cover object-center"
+                className="h-64 sm:h-80 lg:h-96 w-full object-cover object-center"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#08090d]/85 via-transparent to-transparent" />
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs">

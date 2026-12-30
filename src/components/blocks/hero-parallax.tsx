@@ -166,7 +166,7 @@ export const HeroParallax = ({
           opacity,
         }}
       >
-        <motion.div className="flex flex-row-reverse space-x-reverse space-x-10 sm:space-x-16 mb-14">
+        <motion.div className="flex flex-row-reverse space-x-reverse space-x-5 sm:space-x-10 lg:space-x-16 mb-8 sm:mb-14">
           {firstRow.map((product) => (
             <ProductCard
               product={product}
@@ -175,7 +175,7 @@ export const HeroParallax = ({
             />
           ))}
         </motion.div>
-        <motion.div className="flex flex-row mb-14 space-x-10 sm:space-x-16">
+        <motion.div className="flex flex-row mb-8 sm:mb-14 space-x-5 sm:space-x-10 lg:space-x-16">
           {secondRow.map((product) => (
             <ProductCard
               product={product}
@@ -184,7 +184,7 @@ export const HeroParallax = ({
             />
           ))}
         </motion.div>
-        <motion.div className="flex flex-row-reverse space-x-reverse space-x-10 sm:space-x-16">
+        <motion.div className="flex flex-row-reverse space-x-reverse space-x-5 sm:space-x-10 lg:space-x-16">
           {thirdRow.map((product) => (
             <ProductCard
               product={product}
@@ -231,7 +231,7 @@ export const ProductCard = ({
       whileHover={{
         y: -18,
       }}
-      className="group/product h-64 sm:h-80 w-[20rem] sm:w-[26rem] relative flex-shrink-0 rounded-2xl overflow-hidden border border-white/10"
+      className="group/product h-52 sm:h-72 lg:h-80 w-[15.5rem] sm:w-[22rem] lg:w-[26rem] relative flex-shrink-0 rounded-2xl overflow-hidden border border-white/10"
     >
       <Link href={product.link} className="block h-full w-full group-hover/product:shadow-2xl">
         <Image

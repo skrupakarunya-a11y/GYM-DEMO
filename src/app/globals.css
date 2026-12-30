@@ -101,15 +101,14 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 85vh;
+  min-height: clamp(380px, 68vw, 85vh);
   overflow: hidden;
 }
 
 .parallax__visuals {
   position: relative;
   width: 100%;
-  height: 85vh;
-  min-height: 680px;
+  height: clamp(380px, 68vw, 85vh);
   overflow: hidden;
 }
 
@@ -151,9 +150,9 @@ body {
 }
 
 .parallax__title {
-  font-size: clamp(2.5rem, 8vw, 6.5rem);
+  font-size: clamp(2rem, 7.2vw, 6.5rem);
   font-weight: 900;
-  line-height: 0.95;
+  line-height: 0.96;
   letter-spacing: -0.04em;
 }
 
