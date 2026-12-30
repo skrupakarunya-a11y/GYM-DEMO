@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# IRONCORE FITNESS — Gym Management & WhatsApp Automation System
 
-## Getting Started
+Production-ready Next.js + TypeScript + Tailwind CSS + Supabase + WhatsApp Business Cloud API platform.
 
-First, run the development server:
+## 1. Environment Setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Copy `.env.example` to `.env.local` and fill in your credentials:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `WHATSAPP_ACCESS_TOKEN`
+- `WHATSAPP_PHONE_NUMBER_ID`
+- `WHATSAPP_VERIFY_TOKEN`
+- `CRON_SECRET`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+> **Demo Mode:** If Supabase or WhatsApp credentials are not configured yet, the app automatically runs in a clearly labeled **Demo Mode** so you can explore the Admin, Trainer, and Member portals immediately.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 2. Supabase Database Setup
 
-## Learn More
+Run the SQL migrations in order inside the Supabase SQL Editor:
+1. `supabase/migrations/001_schema.sql` — 15 normalized tables, triggers, indexes, member ID sequence (`ICF-1001+`).
+2. `supabase/migrations/002_rls.sql` — Row Level Security policies for Admin, Trainer, and Member + storage buckets (`avatars`, `meal-photos`, `upi-qr`).
+3. `supabase/migrations/003_seed_defaults.sql` — Default `gym_settings`, `automation_settings`, `whatsapp_templates`, and `auth.users` profile trigger.
 
-To learn more about Next.js, take a look at the following resources:
+## 3. WhatsApp Business Cloud API Webhook
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Configure your Meta App webhook URL to:
+`https://your-domain.vercel.app/api/whatsapp/webhook`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Verify Token: must match `WHATSAPP_VERIFY_TOKEN`
+- Subscribe to `messages` field to receive member breakfast, lunch, and dinner food photos directly into Supabase Storage.
 
-## Deploy on Vercel
+## 4. Vercel Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Push to GitHub and import into Vercel. `vercel.json` schedules `/api/cron/automations` in UTC aligned with `Asia/Kolkata` (IST).
